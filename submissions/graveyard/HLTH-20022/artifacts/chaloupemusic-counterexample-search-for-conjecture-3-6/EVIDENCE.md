@@ -23,3 +23,20 @@ false counterexamples.
 
 Not covered: Skellam with b > ~40 and small, unequal quotas, where the drift is below float resolution. Deciding it
 needs 60-digit arithmetic along the family.
+
+## Second pass (high precision, 2026-11-30)
+- **Where the neutral families live.** With f = b/t, a one-parameter line of fixed points of the lcm(6,p)-step map
+  exists only when every nonzero quota sits at phases congruent mod 3, so in practice p in {3, 6, 9, 12}.
+  - Unforced, x_n x_{n+3} = b^2, with period 6.
+  - The families the float pass reported for p = 4, 5, 7, 8, 11 were artefacts: only one of the two fixed-point
+    equations was being solved. A residual check removes them.
+- **Exact reduction on the family.** Fix the neutral parameter c, solve the L-step return with Newton on the exact
+  Skellam map, and set G(c) = x_{L+1} - c. G was evaluated in 250-digit decimal, which covers e^{-2x} for x <= 150.
+  - The first-order Melnikov-type drift matches G to 1e-9 at p = 3.
+  - It fails at p = 9, where its leading coefficient cancels and spurious sign changes appear. Do not use it there.
+- **Scan.** 247 random configurations: p in {3, 6, 9, 12}, b from 40 to 400, 1 to 3 quotas, quota spacing from 1e-3
+  to 1, cycle minimum x between 8 and 150.
+  - 106 configurations show exactly one attracting zero of G and no repelling zero.
+  - 0 configurations show more than one zero.
+  - The other 141 decided nothing: no sign change in the window (63), empty window (10), family not found (68).
+- **Not covered:** cycles with minimum x below 8 or above 150; f other than Skellam; an exhaustive scan.
